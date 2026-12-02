@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#070818">
+  <meta name="color-scheme" content="dark">
+  <title>Cyber Dash</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+  <div class="stars"></div>
+
+  <canvas id="gameCanvas"></canvas>
+
+  <!-- Игровой HUD -->
+  <div id="ui">
+    <div class="hud" id="hudPanel">
+      <div class="hud-title">Счёт</div>
+      <div class="hud-val" id="sVal">0</div>
+      <div class="hud-sub g">
+        <img src="assets/ui/icon_coin.webp" alt="" onerror="this.style.display='none'">
+        <span id="cVal">0</span>
+      </div>
+      <div class="hud-sub gm">
+        <img src="assets/ui/icon_gem.webp" alt="" onerror="this.style.display='none'">
+        <span id="gVal">0</span>
+      </div>
+      <div class="hud-sub spd">
+        <img src="assets/ui/icon_speed.webp" alt="" onerror="this.style.display='none'">
+        <span id="spdVal">100</span>%
+      </div>
+      <div class="hud-buffs" id="hudBuffs"></div>
+    </div>
+
+    <div class="hud-right">
+      <button class="pause-icon-btn" id="pauseBtn" title="Пауза (Esc / P)" aria-label="Пауза">
+        <img src="assets/ui/button_pause.webp" alt="Пауза" onerror="this.style.display='none';this.parentElement.textContent='⏸'">
+      </button>
+      <div class="combo-box" id="cBox">
+        <div class="combo-t">Комбо</div>
+        <div class="combo-n">x<span id="cNum">1</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Глобальная панель звука (видна в меню) -->
+  <div class="top-sound-box" id="topSoundBox">
+    <div class="sound-row">
+      <button class="sound-toggle" id="sfxMuteBtn" title="Звуки">🔊</button>
+      <input type="range" class="vol-slider" id="sfxSlider" min="0" max="100" value="40" aria-label="Громкость звуков">
+    </div>
+    <div class="sound-row">
+      <button class="sound-toggle" id="musicMuteBtn" title="Музыка">🎵</button>
+      <input type="range" class="vol-slider" id="musicSlider" min="0" max="100" value="40" aria-label="Громкость музыки">
+    </div>
+  </div>
+
+  <!-- Главное меню -->
+  <div class="screen" id="startScreen">
+    <div class="menu-inner">
+      <div class="currency-top">
+        <button class="cur-item high" id="btnShowLeaderboard" title="Таблица рекордов">
+          <span class="cur-emoji">🏆</span>
+          <span id="mHigh">0</span>
+        </button>
+        <div class="cur-item coins">
+          <img src="assets/ui/icon_coin.webp" alt="" onerror="this.style.display='none'">
+          <span id="mCoins">0</span>
+        </div>
+        <div class="cur-item gems">
+          <img src="assets/ui/icon_gem.webp" alt="" onerror="this.style.display='none'">
+          <span id="mGems">0</span>
+        </div>
+      </div>
+
+      <div class="title-box">
+        <div class="main-title">CYBER DASH</div>
+        <div class="sub-title">Неоновый раннер</div>
+      </div>
+
+      <div class="btn-wrap">
+        <button class="png-btn png-btn-play" id="playBtn" aria-label="Играть">
+          <img src="assets/ui/button_play.webp" alt="Играть" onerror="this.outerHTML='<span class=\'cyber-btn-text\'>ИГРАТЬ</span>'">
+        </button>
+        <div class="menu-secondary-btns">
+          <button class="png-btn png-btn-shop" id="shopBtn">
+            <span class="cyber-btn-text">МАГАЗИН</span>
+          </button>
+          <button class="png-btn png-btn-ach" id="achBtn">
+            <span class="cyber-btn-text">НАГРАДЫ</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ad-buttons-row">
+        <button class="ad-btn" id="adCoinsBtn">
+          <span class="ad-icon">📺</span>
+          <span class="ad-label">Бонус за рекламу</span>
+          <span class="ad-reward">+100 монет</span>
+        </button>
+        <button class="ad-btn pink" id="adGemsBtn">
+          <span class="ad-icon">💎</span>
+          <span class="ad-label">Бонус за рекламу</span>
+          <span class="ad-reward">+5 гемов</span>
+        </button>
+        <button class="ad-btn cyan" id="adSkinBtn">
+          <span class="ad-icon">🎁</span>
+          <span class="ad-label">Бонус за рекламу</span>
+          <span class="ad-reward">Случайный скин</span>
+        </button>
+      </div>
+
+      <div class="info-box">
+        <div class="info-title">Управление</div>
+        <div class="info-row"><span class="info-key">↑ / Space / Тап</span><span>Прыжок и двойной прыжок</span></div>
+        <div class="info-row"><span class="info-key">Shift / ⚡</span><span>Рывок сквозь преграды</span></div>
+        <div class="info-row"><span class="info-key">Esc / P / ⏸</span><span>Пауза</span></div>
+        <div class="info-row"><span class="info-key">R</span><span>Быстрый рестарт</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Магазин и Достижения -->
+  <div class="screen" id="shopScreen">
+    <div class="shop-header">
+      <div class="shop-title">Магазин</div>
+      <div class="shop-currencies">
+        <div class="cur-item coins">
+          <img src="assets/ui/icon_coin.webp" alt="" onerror="this.style.display='none'">
+          <span id="sCoins">0</span>
+        </div>
+        <div class="cur-item gems">
+          <img src="assets/ui/icon_gem.webp" alt="" onerror="this.style.display='none'">
+          <span id="sGems">0</span>
+        </div>
+      </div>
+      <button class="shop-close-btn" id="shopCloseTopBtn">✕ В меню</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="pat">Скины</button>
+      <button class="tab" data-tab="upg">Улучшения</button>
+      <button class="tab" data-tab="ach">Достижения</button>
+    </div>
+
+    <div class="cards-grid" id="grid"></div>
+  </div>
+
+  <!-- Экран проигрыша -->
+  <div class="screen overlay-screen" id="gameOverScreen">
+    <div class="overlay-card">
+      <div class="go-title">GAME OVER</div>
+      <div class="new-record-badge" id="newRecordBadge">★ НОВЫЙ РЕКОРД ★</div>
+      <div class="go-score">СЧЁТ: <span id="finalScore">0</span></div>
+      <div class="go-loot">🪙 <span id="finalCoins">0</span> &nbsp;|&nbsp; 💎 <span id="finalGems">0</span></div>
+
+      <div class="leaderboard">
+        <h3>🏆 ТОП-5 РЕКОРДОВ</h3>
+        <div id="leaderboardList"></div>
+      </div>
+
+      <button id="continueAdBtn" class="ad-btn continue-ad-btn">
+        <span class="ad-icon">❤️</span>
+        <span class="ad-label">Продолжить с щитом</span>
+        <span class="ad-reward">За просмотр рекламы</span>
+      </button>
+
+      <div class="overlay-actions">
+        <button class="oct-btn" id="goRestartBtn">Рестарт</button>
+        <button class="oct-btn red" id="goMenuBtn">Меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Экран паузы -->
+  <div class="screen overlay-screen" id="pauseScreen">
+    <div class="overlay-card">
+      <div class="pause-title">ПАУЗА</div>
+      <div class="pause-sound-box">
+        <div class="pause-sound-row">
+          <button class="sound-toggle-box" id="sfxMutePause">🔊</button>
+          <span class="sound-lbl yellow">Звуки</span>
+          <input type="range" class="vol-slider wide" id="sfxSliderPause" min="0" max="100" value="40">
+          <span class="vol-val yellow" id="sfxPauseVal">40%</span>
+        </div>
+        <div class="pause-sound-row">
+          <button class="sound-toggle-box" id="musicMutePause">🎵</button>
+          <span class="sound-lbl cyan">Музыка</span>
+          <input type="range" class="vol-slider wide" id="musicSliderPause" min="0" max="100" value="40">
+          <span class="vol-val cyan" id="musicPauseVal">40%</span>
+        </div>
+      </div>
+      <div class="overlay-actions vertical">
+        <button class="oct-btn" id="resumeBtn">Продолжить</button>
+        <button class="oct-btn" id="pauseRestartBtn">Рестарт</button>
+        <button class="oct-btn red" id="pauseMenuBtn">В меню</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модалка рекордов из главного меню -->
+  <div id="leaderboardModal" class="modal-backdrop">
+    <div class="modal-panel">
+      <div class="modal-title">🏆 РЕКОРДЫ</div>
+      <div id="modalLeaderboardList" class="modal-lb-list"></div>
+      <button class="oct-btn" id="closeLbModalBtn">ЗАКРЫТЬ</button>
+    </div>
+  </div>
+
+  <!-- Уведомления -->
+  <div class="achievement-popup" id="achievementPopup">
+    <div class="ach-pop-title">🏆 ДОСТИЖЕНИЕ!</div>
+    <div id="achievementText" class="ach-pop-text"></div>
+  </div>
+  <div id="toastMsg" class="toast-msg"></div>
+
+  <!-- Тач-управление -->
+  <div id="touch">
+    <div class="touch-hint" id="touchHint">Тап по экрану — прыжок</div>
+    <button class="tbtn dash" id="zBtn" title="Рывок">⚡</button>
+  </div>
+
+  <script src="js/platform.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
