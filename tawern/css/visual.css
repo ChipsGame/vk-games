@@ -1,0 +1,149 @@
+/* ============ Таверна Судьбы — живой визуал: анимации, сцены, карта, кат-сцены ============ */
+
+/* =================== Оживление =================== */
+.minion .art-svg, .hero .portrait .art-svg, .hp-portrait .art-svg { transform-origin: 50% 100%; animation: breathe 3.4s ease-in-out infinite; animation-delay: var(--dl, 0s); will-change: transform; }
+.hand .art-svg .fl, .hand .art-svg .fl2, .hand .art-svg .eye, .reward-row .art-svg .eye, .shop-grid .art-svg .eye, .grid-cards .art-svg *, .node .art-svg * { animation: none !important; }
+@keyframes breathe { 50% { transform: scale(1.012, 1.03); } }
+.art-svg .eye { transform-box: fill-box; transform-origin: center; animation: blink 5.2s infinite; animation-delay: var(--dl, 0s); }
+@keyframes blink { 0%, 93%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.art-svg .fl { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .9s ease-in-out infinite alternate; }
+.art-svg .fl2 { transform-box: fill-box; transform-origin: 50% 100%; animation: flick .55s ease-in-out infinite alternate-reverse; }
+@keyframes flick { to { transform: scale(.94, 1.08) skewX(2deg); } }
+.hero.boss::before { content: ""; position: absolute; inset: -12%; border-radius: 50%; z-index: -1; background: radial-gradient(circle, rgba(220, 38, 38, .55), transparent 68%); animation: bossPulse 2.6s ease-in-out infinite; }
+.hero.boss.enraged::before { background: radial-gradient(circle, rgba(249, 115, 22, .8), rgba(220, 38, 38, .4) 50%, transparent 72%); animation-duration: 1s; }
+.hero.boss.enraged .portrait { box-shadow: inset 0 0 0 .3em #1a0c05, inset 0 0 0 .55em #f97316, 0 0 2em rgba(249, 115, 22, .7); }
+@keyframes bossPulse { 50% { transform: scale(1.12); opacity: .65; } }
+
+/* =================== Сцены актов =================== */
+.scene { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.scene-svg { display: block; width: 100%; height: 100%; will-change: transform; } /* свой слой: перерисовки поверх не трогают фон */
+.scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; will-change: opacity;
+  background: radial-gradient(30% 40% at 84% 92%, rgba(251, 146, 60, .35), transparent 70%), radial-gradient(22% 26% at 50% 8%, rgba(253, 186, 116, .22), transparent 70%);
+  animation: hearth 2.8s ease-in-out infinite alternate; }
+.battle.act2 ~ .scene::after, .scene.act2l::after { background: radial-gradient(25% 35% at 12% 80%, rgba(167, 139, 250, .3), transparent 70%), radial-gradient(25% 35% at 88% 80%, rgba(167, 139, 250, .3), transparent 70%); }
+@keyframes hearth { to { opacity: .55; } }
+@keyframes lava { to { transform: translateX(-40px); } }
+.battle { z-index: 1; }
+.battle.act2::before {
+  background: radial-gradient(90% 70% at 50% 50%, rgba(120, 110, 160, .12), rgba(0, 0, 0, .6)), var(--paper), linear-gradient(180deg, #34363f, #1b1c23); background-size: auto, 300px, auto;
+  box-shadow: inset 0 0 0 3px #0a0a10, inset 0 0 0 6px #4b5563, inset 0 0 80px rgba(0, 0, 0, .85), 0 20px 50px rgba(0, 0, 0, .7);
+}
+.battle.act3::before {
+  background: radial-gradient(90% 70% at 50% 50%, rgba(249, 115, 22, .1), rgba(0, 0, 0, .65)),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><path d='M0 60 L40 70 L70 50 L120 80 L160 60 M120 80 L130 140 L180 170 L240 150 L300 180 M130 140 L90 200 L110 260 L80 300 M180 170 L200 240 L260 260 M40 70 L30 130 L0 150' stroke='%23f97316' stroke-width='2.5' fill='none' opacity='.55'/><path d='M0 60 L40 70 L70 50 L120 80 L160 60 M120 80 L130 140 L180 170 L240 150 L300 180 M130 140 L90 200 L110 260 L80 300' stroke='%23fde68a' stroke-width='.8' fill='none' opacity='.6'/></svg>"),
+    linear-gradient(180deg, #1c1110, #0c0606); background-size: auto, 300px, auto;
+  box-shadow: inset 0 0 0 3px #050202, inset 0 0 0 6px #7c2d12, inset 0 0 80px rgba(0, 0, 0, .85), 0 0 40px rgba(249, 115, 22, .18), 0 20px 50px rgba(0, 0, 0, .7);
+}
+.act-scene { position: absolute; inset: 0; opacity: .75; }
+.title-scene { opacity: .55; }
+.title-scr > :not(.scene) { position: relative; z-index: 1; }
+.act-trans { z-index: 1; }
+.act-num { font-family: var(--f-logo); color: #fca5a5; letter-spacing: .3em; font-size: 15px; }
+.artbox.stairs .art-svg { animation: descend 2.6s ease-in-out infinite; }
+@keyframes descend { 50% { transform: translateY(5%) scale(.97); } }
+
+/* =================== Карта забега =================== */
+.map-paper .decor { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.decor-g { fill: #6b4a2a; opacity: .34; }
+.decor .ln { fill: none; stroke: #6b4a2a; stroke-width: 1.6; stroke-linecap: round; }
+.map-paper.act2 { background: var(--paper), radial-gradient(120% 90% at 50% 0%, #e3dcc8, #a99f86 90%); background-size: 300px, auto; }
+.map-paper.act3 { background: var(--paper), radial-gradient(120% 90% at 50% 0%, #efcfa6, #b98252 90%); background-size: 300px, auto; }
+.fog { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; border-radius: 14px 14px 0 0; z-index: 1; will-change: opacity;
+  background: radial-gradient(60px 40px at 20% 70%, rgba(255, 250, 235, .5), transparent), radial-gradient(80px 50px at 70% 40%, rgba(255, 250, 235, .45), transparent),
+    linear-gradient(to bottom, rgba(225, 205, 165, .86) 0%, rgba(225, 205, 165, .78) 78%, rgba(225, 205, 165, 0) 100%);
+  animation: fogBreath 7s ease-in-out infinite alternate; }
+@keyframes fogBreath { to { opacity: .82; } }
+.node { z-index: 2; }
+.node .art-svg { width: 74%; height: 74%; }
+.node .art-svg .rim { display: none; }
+.node .art-svg .k, .node .art-svg .k2 { fill: #3b2410; }
+.node .art-svg .l { fill: var(--c2); }
+.node .art-svg .sl { stroke: var(--c2); }
+.node.fogged { opacity: .5; filter: sepia(.5) blur(.3px); }
+.node.boss .nb { position: absolute; inset: 4px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; }
+.node.boss .nb .art-svg { width: 92%; height: 92%; margin-top: 14%; }
+.node.boss .nb .art-svg .k { fill: #140904; }
+.me-token { z-index: 3; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.legend .lg { display: inline-grid; width: 20px; height: 20px; border-radius: 50%; background: #e7cf9f; place-items: center; }
+.legend .lg .art-svg { width: 80%; height: 80%; filter: none; }
+.legend .lg .art-svg .k, .legend .lg .art-svg .k2 { fill: #3b2410; }
+
+/* =================== Значки и рамки =================== */
+.icon-btn .ui-ico { width: 22px; height: 22px; }
+.menu-btn .ui-ico { width: 18px; height: 18px; }
+.artbox { position: relative; margin: 0 auto; border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex-shrink: 0;
+  width: 120px; height: 120px; box-shadow: inset 0 0 0 3px #1a0c05, inset 0 0 0 5px #8a5a24, 0 10px 30px rgba(0, 0, 0, .6); }
+.artbox.xs { width: 40px; height: 40px; margin: 0; box-shadow: inset 0 0 0 1.5px #1a0c05, inset 0 0 0 2.5px #8a5a24; }
+.artbox.sm { width: 64px; height: 64px; }
+.artbox.md { width: clamp(96px, 26vw, 130px); height: clamp(96px, 26vw, 130px); }
+.artbox.lg { width: clamp(120px, 34vw, 170px); height: clamp(120px, 34vw, 170px); }
+.artbox .art-svg { width: 80%; height: 80%; }
+.chest-big { font-size: 0; background: none; animation: none; }
+.chest-big .artbox { animation: bob 1.2s var(--ease-in-out) infinite alternate; }
+.chest-big.open { animation: none; }
+.chest-big.open .artbox { animation: chestOpen 500ms var(--ease-out) forwards; }
+.logo-crest { width: 64px; height: 64px; margin: 0 auto 2px; }
+.logo-crest .art-svg { width: 100%; height: 100%; filter: drop-shadow(0 0 10px rgba(251, 146, 60, .6)); }
+.merchant .artbox.sm { margin: 0; }
+.power .pw-bg { position: absolute; inset: .45em; border-radius: 50%; opacity: .9; }
+.power .art-svg { width: 62%; height: 62%; }
+.end-scr .artbox.dead .fl { animation: snuff 1.8s .6s var(--ease-out) forwards; }
+.end-scr .artbox.dead .smk { opacity: 0; animation: smoke 2.4s 1.6s ease-out forwards; }
+@keyframes snuff { 60% { transform: scale(.6, .5); opacity: .7; } to { transform: scale(0); opacity: 0; } }
+@keyframes smoke { 0% { opacity: 0; transform: translateY(6px); } 40% { opacity: .9; } to { opacity: .35; transform: translateY(-6px); } }
+
+/* Рубашки карт */
+.pile .cb.me { background: radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--hc) 70%, #fff) 0 3px, transparent 4px), repeating-linear-gradient(45deg, color-mix(in srgb, var(--hc) 45%, #1a0c05) 0 4px, #1a0c05 4px 8px); box-shadow: 0 0 0 1.5px var(--hc), 0 3px 6px rgba(0, 0, 0, .7); }
+.foe-hand .cb.foe { background: radial-gradient(circle, #ef4444 0 2px, transparent 3px), repeating-linear-gradient(-45deg, #3b0a0a 0 3px, #120404 3px 6px); box-shadow: 0 0 0 1px #b91c1c; }
+
+/* Перелив эпических и редких карт */
+.card.r-e .frame::after, .card.r-r .frame::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%);
+  background: linear-gradient(110deg, transparent 38%, rgba(255, 255, 255, .32) 50%, transparent 62%); animation: sheen 5s ease-in-out infinite; }
+.card.r-r .frame::after { background: linear-gradient(110deg, transparent 42%, rgba(191, 219, 254, .22) 50%, transparent 58%); animation-duration: 7s; }
+.card.r-e .frame { box-shadow: inset 0 0 0 calc(var(--cw) * .025) #c084fc, inset 0 0 0 calc(var(--cw) * .045) #1a0c05, 0 0 calc(var(--cw) * .12) rgba(192, 132, 252, .45), 0 calc(var(--cw) * .05) calc(var(--cw) * .14) rgba(0, 0, 0, .7); }
+@keyframes sheen { 0%, 55% { transform: translateX(-130%); } 85%, 100% { transform: translateX(130%); } }
+.card.playable .gem.mana { animation: manaPulse 1.5s ease-in-out infinite; }
+@keyframes manaPulse { 50% { filter: brightness(1.5) saturate(1.3); transform: scale(1.08); } }
+
+/* Круг призыва */
+.summon-ring { position: absolute; transform: translate(-50%, -50%); border-radius: 50%; pointer-events: none;
+  border: 3px solid var(--c3); box-shadow: 0 0 16px var(--c2), inset 0 0 12px var(--c2); animation: summonRing 800ms var(--ease-out) forwards; }
+@keyframes summonRing { from { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); } 30% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -50%) scale(1.15) rotate(90deg); } }
+
+/* Кат-сцена босса */
+.cutscene { position: fixed; inset: 0; z-index: 85; display: grid; place-content: center; justify-items: center; gap: 8px; padding: 20px; text-align: center;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(60, 10, 10, .85), rgba(0, 0, 0, .96)); animation: fade 300ms var(--ease-out) both; cursor: pointer; }
+.cutscene.elite { background: radial-gradient(70% 60% at 50% 45%, rgba(40, 14, 70, .85), rgba(0, 0, 0, .95)); }
+.cutscene.out { animation: fadeOut 320ms ease forwards; }
+@keyframes fadeOut { to { opacity: 0; } }
+.cs-portrait { position: relative; width: min(52vmin, 300px); height: min(52vmin, 300px); border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  box-shadow: inset 0 0 0 4px #1a0c05, inset 0 0 0 8px #b91c1c, 0 0 60px rgba(220, 38, 38, .55); animation: csIn 900ms var(--ease-out) both; }
+.cutscene.elite .cs-portrait { width: min(40vmin, 220px); height: min(40vmin, 220px); box-shadow: inset 0 0 0 4px #1a0c05, inset 0 0 0 7px #7c3aed, 0 0 50px rgba(124, 58, 237, .5); }
+.cs-portrait .art-svg { width: 88%; height: 88%; margin-top: 12%; }
+@keyframes csIn { from { opacity: 0; transform: scale(.9); filter: brightness(0); } 60% { filter: brightness(1.3); } to { opacity: 1; transform: none; filter: none; } }
+.cs-kind { font-family: var(--f-title); color: #fca5a5; letter-spacing: .3em; text-transform: uppercase; font-size: 13px; margin-top: 10px; animation: csText 600ms 300ms var(--ease-out) both; }
+.cs-name { font-family: var(--f-logo); font-size: clamp(26px, 7vw, 46px); color: #fde68a; text-shadow: 0 0 20px rgba(220, 38, 38, .8), 0 3px 0 #3b0a0a; animation: csText 600ms 450ms var(--ease-out) both; }
+.cs-line { font-family: var(--f-title); font-style: italic; color: #e8cf9a; font-size: 16px; max-width: 520px; animation: csText 600ms 700ms var(--ease-out) both; }
+@keyframes csText { from { opacity: 0; transform: translateY(8px); } }
+
+/* Титры победы */
+.credits { position: relative; height: 120px; width: min(420px, 100%); overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.credits-roll { position: absolute; left: 0; right: 0; display: grid; gap: 8px; text-align: center; animation: roll 14s linear infinite; }
+.credits-roll b { font-family: var(--f-logo); color: var(--gold); font-weight: 400; font-size: 18px; }
+.credits-roll span { color: #e8cf9a; font-size: 14px; }
+@keyframes roll { from { transform: translateY(120px); } to { transform: translateY(-100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .minion .art-svg, .hero .portrait .art-svg, .hp-portrait .art-svg, .art-svg .eye, .art-svg .fl, .art-svg .fl2, .hero.boss::before, .scene .cflame, .scene .lava, .fog,
+  .card.r-e .frame::after, .card.r-r .frame::after, .card.playable .gem.mana, .artbox.stairs .art-svg, .chest-big .artbox, .credits-roll { animation: none !important; }
+  .cs-portrait, .cs-kind, .cs-name, .cs-line { animation-name: fade !important; }
+  .credits { height: auto; -webkit-mask-image: none; mask-image: none; }
+  .credits-roll { position: static; }
+}
+
+/* Режим скриншотов для площадок */
+.shotmode .scr-enter, .shotmode .cutscene { animation: none !important; }
+.shotmode #loader { display: none !important; }
+.reward-scr .center-scr, .shop-scr .center-scr { justify-content: safe center; }
+.shotvideo #loader { display: none !important; }

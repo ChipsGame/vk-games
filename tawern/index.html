@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<!-- Полноэкранная игра в iframe площадки: зум жестом ломает перетаскивание карт, поэтому он отключён намеренно -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0c0704">
+<meta name="color-scheme" content="dark">
+<title>Таверна Судьбы — карточный рогалик</title>
+<link rel="preload" href="css/fonts/ruslan-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="css/fonts/alegreyasc-700-cyr.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/visual.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/layout.css">
+</head>
+<body>
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div id="app"><div id="screen"></div></div>
+  <svg id="aim" aria-hidden="true">
+    <defs>
+      <marker id="aimHead" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+      </marker>
+    </defs>
+    <path id="aimPath" d="" marker-end="url(#aimHead)"/>
+  </svg>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div id="float" aria-hidden="true"></div>
+  <div id="banner" aria-live="polite"></div>
+  <div id="modal"></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="rotate" role="alert"><div class="ph"></div><div>Поверните телефон вертикально</div></div>
+  <div id="loader">
+    <div class="loader-title">Таверна Судьбы</div>
+    <div class="loader-bar"><i></i></div>
+  </div>
+  <script src="js/data.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/platform.js"></script>
+  <script src="js/ui.js"></script>
+</body>
+</html>
