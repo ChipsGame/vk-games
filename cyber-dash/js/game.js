@@ -141,6 +141,7 @@
   let bgmBuffer = null;
   let menuBuffer = null;
   let currentBgm = null;
+  let currentBgmBuf = null;
   let musicVol = 0.4;
   let sfxVol = 0.4;
   let isMusicMuted = false;
@@ -184,10 +185,12 @@
       try { currentBgm.stop(); } catch (e) {}
       currentBgm = null;
     }
+    currentBgmBuf = null;
   }
 
   function playBuffer(buf) {
     if (!audioCtx || !bgmGain || !buf || isMusicMuted || P.isAdShowing) return;
+    if (currentBgm && currentBgmBuf === buf) return;
     stopBGM();
     if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     const src = audioCtx.createBufferSource();
@@ -196,6 +199,7 @@
     src.connect(bgmGain);
     src.start(0);
     currentBgm = src;
+    currentBgmBuf = buf;
   }
 
   function playBGM() { playBuffer(bgmBuffer); }
@@ -1500,6 +1504,7 @@
 
   // --- Награда за рекламу ---
   async function handleRewarded(kind) {
+    let shouldContinue = false;
     const ok = await P.showRewarded(() => {
       if (kind === 'coins') {
         state.coins += 100;
@@ -1520,12 +1525,17 @@
         }
       } else if (kind === 'continue') {
         usedContinue = true;
-        continueAfterAd();
+        shouldContinue = true;
       }
       playSound('buy');
       updateCurrencyUI();
       persistSave();
     });
+
+    if (ok && shouldContinue) {
+      continueAfterAd();
+      return;
+    }
 
     if (!ok && kind !== 'continue') {
       showToast('Реклама сейчас недоступна');
@@ -1672,7 +1682,8 @@
       if (audioCtx && audioCtx.state === 'running') {
         audioCtx.suspend().catch(() => {});
       }
-      if (isRunning && !isPaused) {
+      if (isRunning && (!isPaused || (countdown > 0 && reason !== 'ad'))) {
+        isPaused = false;
         pauseGame(reason === 'ad');
       }
     });
